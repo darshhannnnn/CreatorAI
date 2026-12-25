@@ -36,7 +36,7 @@
 
 
 
-<video src="https://raw.githubusercontent.com/darshhannnnn/CreatorAI/main/docs/images/creatorai-demo.mp4" controls width="100%"></video>
+https://github.com/darshhannnnn/CreatorAI/raw/main/docs/images/creatorai-demo.mp4
 
 
 
