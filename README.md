@@ -12,6 +12,7 @@ https://github.com/user-attachments/assets/77402ce1-06d0-44c4-9469-b66abe4ec736
 
 **The AI-powered creator operating platform.** One workspace that turns ideas, scripts and raw footage into platform-ready content, without taking creative control away from the creator.
 
+[![Live UI v2.0](https://img.shields.io/badge/Live_UI-v2.0-000000?style=for-the-badge)](https://github.com/darshhannnnn/CreatorAI)
 [![Next.js](https://img.shields.io/badge/Next.js-16-101114?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-101114?style=for-the-badge&logo=react&logoColor=7c8cff)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-101114?style=for-the-badge&logo=tailwindcss&logoColor=aab4ff)](https://tailwindcss.com/)
@@ -22,7 +23,7 @@ https://github.com/user-attachments/assets/77402ce1-06d0-44c4-9469-b66abe4ec736
 
 **8 specialised AI agents · Visual workflow canvas · Asset knowledge graph · Video & Photo Studios · Vertex AI guardrails**
 
-[Overview](#-overview) · [Demo Video](#-product-demo) · [Screens](#-a-tour-of-the-product) · [Architecture](#-architecture) · [Agents](#-the-agent-pipeline) · [Quick start](#-quick-start) · [API](#-api-reference) · [Design system](#-design-system)
+[Overview](#-overview) · [Demo Video](#-product-demo-v1-walkthrough) · [Screens](#-a-tour-of-the-product) · [Architecture](#-architecture) · [Agents](#-the-agent-pipeline) · [Quick start](#-quick-start) · [API](#-api-reference) · [Design system](#-design-system)
 
 <br />
 
@@ -32,16 +33,21 @@ https://github.com/user-attachments/assets/77402ce1-06d0-44c4-9469-b66abe4ec736
 
 ---
 
-## 🎬 Product Demo
+## 🎬 Product Demo *(v1 Walkthrough)*
 
-> [!TIP]
-> **Watch CreatorAI in action:** Full end-to-end walkthrough covering the workflow canvas, asset knowledge graph, multi-agent script-to-video pipeline, Video Studio timeline with Veo continuity, Photo Studio, and multi-platform publishing.
-
-
-
-
+> [!NOTE]
+> **Recorded on v1 · Live site is v2:** The full end-to-end workflow below is still accurate (workflow canvas, asset knowledge graph, multi-agent script-to-video pipeline, Video Studio timeline with Veo continuity, Photo Studio, and multi-platform publishing). It was recorded before the **v2 UI redesign** — a v2 walkthrough is coming soon.
 
 https://github.com/user-attachments/assets/c9da402f-645a-4b68-a0f5-01a4d0533615
+
+<details>
+<summary><b>What's new in v2 vs. the v1 video above</b></summary>
+
+- Scroll-driven 3D particle landing page (`@react-three/fiber` + GSAP ScrollTrigger) with the exact reaching-hands opening
+- Unified space-black (`#000000`) theme across every page
+- Updated geometric CreatorAI logo mark and SVG favicon
+
+</details>
 
 
 
