@@ -36,7 +36,7 @@
 ## 🎬 Product Demo *(v1 Walkthrough)*
 
 > [!NOTE]
-> **Recorded on v1 · Live site is v2:** The full end-to-end workflow below is still accurate (workflow canvas, asset knowledge graph, multi-agent script-to-video pipeline, Video Studio timeline with Veo continuity, Photo Studio, and multi-platform publishing). It was recorded before the **v2 UI redesign** — a v2 walkthrough is coming soon.
+> **Live site is v2 · Demo & a few screenshots are from v1:** The walkthrough below and some screenshots in this README were captured before the **v2 UI redesign** (a v2 walkthrough is coming soon). All features shown—workflow canvas, asset knowledge graph, multi-agent script-to-video pipeline, Video Studio timeline with Veo continuity, Photo Studio, and multi-platform publishing—are still accurate.
 
 https://github.com/user-attachments/assets/c9da402f-645a-4b68-a0f5-01a4d0533615
 
