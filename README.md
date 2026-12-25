@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/77402ce1-06d0-44c4-9469-b66abe4ec736
+
 <div align="center">
 
 <img src="CreatorAI/public/creatorai-mark.svg" width="72" alt="CreatorAI logo" />
@@ -34,6 +38,10 @@
 > **Watch CreatorAI in action:** Full end-to-end walkthrough covering the workflow canvas, asset knowledge graph, multi-agent script-to-video pipeline, Video Studio timeline with Veo continuity, Photo Studio, and multi-platform publishing.
 
 
+
+
+
+https://github.com/user-attachments/assets/c9da402f-645a-4b68-a0f5-01a4d0533615
 
 
 
