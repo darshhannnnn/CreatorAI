@@ -36,7 +36,7 @@
 
 
 
-https://github.com/darshhannnnn/CreatorAI/raw/main/docs/images/creatorai-demo.mp4
+https://github.com/user-attachments/assets/77a4c9db-9ca0-4b34-94ec-ec2f041ec57d
 
 
 
