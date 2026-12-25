@@ -9,7 +9,7 @@ export default function NotFound() {
       <AppNav />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(124,140,255,.24),rgba(124,140,255,.06)_55%,transparent_75%)]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(255,118,66,.14),rgba(255,180,84,.04)_55%,transparent_75%)]"
       />
       <section className="relative mx-auto flex min-h-screen w-[min(1180px,calc(100%-48px))] flex-col items-center justify-center py-40 text-center">
         <p className="mb-[18px] text-[11px] font-extrabold uppercase tracking-[.14em] text-[#8a8fa1]">Error 404</p>

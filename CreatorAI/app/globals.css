@@ -59,149 +59,101 @@
   --color-brand-950: var(--brand-950);
   --color-brand: var(--brand-500);
   --color-mint: var(--mint);
-  --color-night: #101114;
-  --color-night-2: #17191e;
-  --color-night-3: #1f2128;
+  --color-night: #000000;
+  --color-night-2: #060606;
+  --color-night-3: #0e0e0e;
   --color-paper: #f7f7f5;
-  --color-ink: #18191d;
+  --color-ink: #141414;
   --color-lilac: #aab4ff;
   --color-blue: #7c8cff;
 
-  /* Cool-neutral greys from the design (paper to night). */
-  --color-slate-50: #f7f7f5;
-  --color-slate-100: #efefec;
-  --color-slate-200: #e2e2df;
-  --color-slate-300: #c9cad0;
-  --color-slate-400: #a3a7b3;
-  --color-slate-500: #6e717c;
-  --color-slate-600: #62646d;
-  --color-slate-700: #363944;
-  --color-slate-800: #1f2128;
-  --color-slate-900: #17191e;
-  --color-slate-950: #101114;
-  --color-gray-50: #f7f7f5;
-  --color-gray-100: #efefec;
-  --color-gray-200: #e2e2df;
-  --color-gray-300: #c9cad0;
-  --color-gray-400: #a3a7b3;
-  --color-gray-500: #6e717c;
-  --color-gray-600: #62646d;
-  --color-gray-700: #363944;
-  --color-gray-800: #1f2128;
-  --color-gray-900: #17191e;
-  --color-gray-950: #101114;
-  --color-neutral-50: #f7f7f5;
-  --color-neutral-100: #efefec;
-  --color-neutral-200: #e2e2df;
-  --color-neutral-300: #c9cad0;
-  --color-neutral-400: #a3a7b3;
-  --color-neutral-500: #6e717c;
-  --color-neutral-600: #62646d;
-  --color-neutral-700: #363944;
-  --color-neutral-800: #1f2128;
-  --color-neutral-900: #17191e;
-  --color-neutral-950: #101114;
+  /* True neutral space-black greys (zero blue tint, R = G = B) across the whole site. */
+  --color-slate-50: #f5f5f5;
+  --color-slate-100: #ededed;
+  --color-slate-200: #dcdcdc;
+  --color-slate-300: #c4c4c4;
+  --color-slate-400: #9a9a9a;
+  --color-slate-500: #707070;
+  --color-slate-600: #595959;
+  --color-slate-700: #262626;
+  --color-slate-800: #141414;
+  --color-slate-900: #080808;
+  --color-slate-950: #000000;
+  --color-gray-50: #f5f5f5;
+  --color-gray-100: #ededed;
+  --color-gray-200: #dcdcdc;
+  --color-gray-300: #c4c4c4;
+  --color-gray-400: #9a9a9a;
+  --color-gray-500: #707070;
+  --color-gray-600: #595959;
+  --color-gray-700: #262626;
+  --color-gray-800: #141414;
+  --color-gray-900: #080808;
+  --color-gray-950: #000000;
+  --color-neutral-50: #f5f5f5;
+  --color-neutral-100: #ededed;
+  --color-neutral-200: #dcdcdc;
+  --color-neutral-300: #c4c4c4;
+  --color-neutral-400: #9a9a9a;
+  --color-neutral-500: #707070;
+  --color-neutral-600: #595959;
+  --color-neutral-700: #262626;
+  --color-neutral-800: #141414;
+  --color-neutral-900: #080808;
+  --color-neutral-950: #000000;
 
   --ease-brand: cubic-bezier(.22, 1, .36, 1);
 }
 
 /*
- * CreatorAI design system
- * Light: paper and white surfaces, ink text, accent-ink #4c5bd4.
- * Dark:  night surfaces, paper text, blue #7c8cff and lilac #aab4ff.
+ * CreatorAI design system — unified pure black (#000000) across every page.
  */
-:root {
-  color-scheme: light;
+:root,
+.dark {
+  color-scheme: dark;
   --font-body: var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display-stack: Georgia, "Times New Roman", serif;
   --radius: 0.75rem;
-  --background: #f7f7f5;
-  --foreground: #18191d;
-  --card: #ffffff;
-  --card-foreground: #18191d;
-  --popover: #ffffff;
-  --popover-foreground: #18191d;
-  --primary: #18191d;
-  --primary-foreground: #ffffff;
-  --secondary: #efefec;
-  --secondary-foreground: #18191d;
-  --muted: #efefec;
-  --muted-foreground: #62646d;
-  --accent: #e9ebff;
-  --accent-foreground: #18191d;
-  --destructive: #c8333d;
-  --border: #e2e2df;
-  --input: #e2e2df;
-  --ring: #7c8cff;
-  --mint: #0f7a57;
-  --brand-50: #f4f5ff;
-  --brand-100: #e9ebff;
-  --brand-200: #dde1ff;
-  --brand-300: #aab4ff;
-  --brand-400: #7c8cff;
-  --brand-500: #4c5bd4;
-  --brand-600: #4250c2;
-  --brand-700: #3843a8;
-  --brand-800: #2d3687;
-  --brand-900: #252c6b;
-  --brand-950: #171c47;
-  --chart-1: #4c5bd4;
-  --chart-2: #7c8cff;
-  --chart-3: #0f7a57;
-  --chart-4: #aab4ff;
-  --chart-5: #62646d;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #18191d;
-  --sidebar-primary: #18191d;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e9ebff;
-  --sidebar-accent-foreground: #18191d;
-  --sidebar-border: #e2e2df;
-  --sidebar-ring: #7c8cff;
-}
-
-.dark {
-  color-scheme: dark;
-  --background: #101114;
-  --foreground: #f7f7f5;
-  --card: #17191e;
-  --card-foreground: #f7f7f5;
-  --popover: #17191e;
-  --popover-foreground: #f7f7f5;
+  --background: #000000;
+  --foreground: #f5f5f5;
+  --card: #060606;
+  --card-foreground: #f5f5f5;
+  --popover: #080808;
+  --popover-foreground: #f5f5f5;
   --primary: #ffffff;
-  --primary-foreground: #14151a;
-  --secondary: #1f2128;
-  --secondary-foreground: #e3e5ec;
-  --muted: #1f2128;
-  --muted-foreground: #a3a7b3;
-  --accent: #23263a;
+  --primary-foreground: #000000;
+  --secondary: #0f0f0f;
+  --secondary-foreground: #e5e5e5;
+  --muted: #0f0f0f;
+  --muted-foreground: #8f8f8f;
+  --accent: #161616;
   --accent-foreground: #ffffff;
   --destructive: #ff747c;
   --border: rgba(255, 255, 255, .09);
-  --input: rgba(255, 255, 255, .16);
+  --input: rgba(255, 255, 255, .14);
   --ring: #7c8cff;
   --mint: #6ae7bd;
-  --brand-50: #181b38;
-  --brand-100: #1e2245;
-  --brand-200: #262c5c;
+  --brand-50: #141414;
+  --brand-100: #1c1c1c;
+  --brand-200: #262626;
   --brand-300: #c9d0ff;
   --brand-400: #aab4ff;
   --brand-500: #7c8cff;
   --brand-600: #8495ff;
   --brand-700: #aab4ff;
   --brand-800: #3d4794;
-  --brand-900: #262c5c;
-  --brand-950: #181b38;
+  --brand-900: #1f1f1f;
+  --brand-950: #0e0e0e;
   --chart-1: #7c8cff;
   --chart-2: #aab4ff;
   --chart-3: #6ae7bd;
   --chart-4: #8495ff;
-  --chart-5: #a3a7b3;
-  --sidebar: #17191e;
-  --sidebar-foreground: #f7f7f5;
+  --chart-5: #9a9a9a;
+  --sidebar: #000000;
+  --sidebar-foreground: #f5f5f5;
   --sidebar-primary: #7c8cff;
-  --sidebar-primary-foreground: #14151a;
-  --sidebar-accent: #23263a;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #141414;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: rgba(255, 255, 255, .09);
   --sidebar-ring: #7c8cff;
@@ -245,9 +197,11 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
+    background-color: #000000;
   }
   body {
     @apply bg-background text-foreground;
+    background-color: #000000;
     font-family: var(--font-body);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;

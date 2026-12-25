@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
-import ThemeToggle from "@/components/ThemeToggle";
 
 const LINKS = [
   { label: "Dashboard", href: "/dashboard" },
@@ -24,12 +23,14 @@ export function BrandMark({ href = "/", className = "" }) {
       aria-label="CreatorAI home"
       className={`flex items-center gap-[9px] text-[20px] font-[720] tracking-[-0.05em] text-[#f7f7f5] no-underline ${className}`}
     >
-      <span
+      <img
+        src="/creatorai-mark.svg"
+        alt=""
+        width={28}
+        height={28}
         aria-hidden="true"
-        className="grid h-7 w-7 place-items-center rounded-[9px] bg-[linear-gradient(135deg,#fff,#a7b2ff)] font-display text-[17px] font-bold leading-none tracking-normal text-[#101114]"
-      >
-        C
-      </span>
+        className="h-7 w-7 shrink-0"
+      />
       CreatorAI
     </Link>
   );
@@ -82,12 +83,12 @@ export default function AppNav({ links = LINKS }) {
       ref={headerRef}
       className="fixed inset-x-0 top-0 z-50 pt-3 text-[#f7f7f5]"
     >
-      <div className="mx-auto flex h-16 w-[min(1180px,calc(100%-48px))] items-center justify-between gap-6 rounded-full border border-white/[.14] bg-[#17191e]/75 px-3 pl-[18px] shadow-[0_18px_45px_-24px_rgba(0,0,0,.9),inset_0_1px_0_rgba(255,255,255,.09)] backdrop-blur-[20px] backdrop-saturate-[1.35] max-[860px]:h-[58px] max-[860px]:w-[min(100%-32px,1180px)] max-[860px]:pl-[14px]">
+      <div className="mx-auto flex h-16 w-[min(1180px,calc(100%-48px))] items-center justify-between gap-6 rounded-full border border-white/[.10] bg-[#080808]/85 px-3 pl-[18px] shadow-[0_18px_45px_-24px_rgba(0,0,0,.95),inset_0_1px_0_rgba(255,255,255,.06)] backdrop-blur-[20px] backdrop-saturate-[1.2] max-[860px]:h-[58px] max-[860px]:w-[min(100%-32px,1180px)] max-[860px]:pl-[14px]">
         <BrandMark />
 
         <nav
           aria-label="Main navigation"
-          className={`flex items-center gap-1 max-[860px]:absolute max-[860px]:inset-x-4 max-[860px]:top-[76px] max-[860px]:flex-col max-[860px]:items-stretch max-[860px]:gap-0.5 max-[860px]:rounded-[18px] max-[860px]:border max-[860px]:border-white/[.12] max-[860px]:bg-[#17191e]/[.92] max-[860px]:p-2.5 max-[860px]:shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)] max-[860px]:backdrop-blur-[20px] max-[860px]:transition-[opacity,transform,visibility] max-[860px]:duration-200 ${
+          className={`flex items-center gap-1 max-[860px]:absolute max-[860px]:inset-x-4 max-[860px]:top-[76px] max-[860px]:flex-col max-[860px]:items-stretch max-[860px]:gap-0.5 max-[860px]:rounded-[18px] max-[860px]:border max-[860px]:border-white/[.10] max-[860px]:bg-[#080808]/[.96] max-[860px]:p-2.5 max-[860px]:shadow-[0_30px_60px_-20px_rgba(0,0,0,.9)] max-[860px]:backdrop-blur-[20px] max-[860px]:transition-[opacity,transform,visibility] max-[860px]:duration-200 ${
             menuOpen ? "max-[860px]:visible max-[860px]:opacity-100" : "max-[860px]:invisible max-[860px]:-translate-y-2 max-[860px]:opacity-0"
           }`}
         >
@@ -105,7 +106,6 @@ export default function AppNav({ links = LINKS }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
           <Link href={authed ? "/profile" : "/login"} className={`${ctaClass} max-[860px]:hidden`}>
             {authed ? "Profile" : "Sign in"} <span aria-hidden="true">→</span>
           </Link>

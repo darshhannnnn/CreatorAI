@@ -140,7 +140,7 @@ export default function LoginPage() {
       <div className="grid min-h-screen w-full pt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* Left: dark stage, same language as the landing hero */}
         <section className="relative hidden overflow-hidden bg-night text-[#f7f7f5] md:flex md:items-center">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_74%_50%,rgba(56,70,160,.55)_0,transparent_30%),radial-gradient(circle_at_50%_-10%,#20252d_0,transparent_40%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_50%,rgba(255,118,66,.16)_0,transparent_38%),radial-gradient(circle_at_50%_-10%,rgba(255,180,84,.08)_0,transparent_42%)]" />
           <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(60%_60%_at_72%_50%,#000_15%,transparent_72%)]" />
           <div className="relative mx-auto w-full max-w-[520px] px-10 py-16">
             <p className="mb-[18px] flex items-center gap-[9px] text-[11px] font-extrabold uppercase tracking-[.14em] text-[#b7bbca]">

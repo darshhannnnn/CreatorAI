@@ -22,34 +22,34 @@ const courierPrime = Courier_Prime({
 export const metadata = {
   title: "CreatorAI — Create once. Publish everywhere.",
   description: "CreatorAI brings your ideas, scripts, footage, edits, and publishing into one creative workspace.",
+  icons: {
+    icon: [{ url: "/creatorai-mark.svg", type: "image/svg+xml" }],
+    shortcut: "/creatorai-mark.svg",
+    apple: "/creatorai-mark.svg",
+  },
 };
 
 export const viewport = {
-  themeColor: "#101114",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({ children }) {
-  // Render without server-derived class, and let the pre-hydration script
-  // set the correct theme class. suppressHydrationWarning avoids mismatches.
+  // Always use the site-wide pure black dark theme across every route.
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
-        {/* Set initial theme early to avoid FOUC */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function(){
                 try {
-                  var s = localStorage.getItem('theme');
-                  var d = s ? s === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  document.documentElement.classList.toggle('dark', d);
+                  document.documentElement.classList.add('dark');
+                  localStorage.setItem('theme', 'dark');
                 } catch(e) {}
               })();
             `
           }}
         />
-        <link rel="icon" href="/creatorai-mark.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/creatorai-mark.svg" />
       </head>
       <body className={`${inter.variable} ${geistMono.variable} ${courierPrime.variable} antialiased`}>
         <AuthProvider>

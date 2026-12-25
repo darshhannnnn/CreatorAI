@@ -37,7 +37,7 @@ function StoryPreview({ imageUrl, onEdit }) {
       <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/55 to-transparent px-3 pb-8 pt-2.5">
         <div className="flex gap-1"><span className="h-0.5 flex-1 rounded-full bg-white" /><span className="h-0.5 flex-1 rounded-full bg-white/40" /><span className="h-0.5 flex-1 rounded-full bg-white/40" /></div>
         <div className="mt-2.5 flex items-center gap-2">
-          <div className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-[#f4b04f] via-[#e84778] to-[#6847d8] text-[10px] font-bold ring-2 ring-white/80">C</div>
+          <img src="/creatorai-mark.svg" alt="CreatorAI" width={28} height={28} className="h-7 w-7 rounded-full ring-2 ring-white/80" />
           <p className="text-xs font-semibold">creatorai</p><p className="text-[11px] text-white/70">2h</p>
           <MoreHorizontal className="ml-auto h-4 w-4" />
         </div>
@@ -60,7 +60,7 @@ function SocialPostPreview({ platform, imageUrl, onEdit }) {
       <article className="w-full overflow-hidden rounded-xl border border-[#dbdfe7] bg-white text-[#15171b] shadow-sm">
         <header className="flex items-center justify-between px-3 py-2.5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#f4b04f] via-[#e84778] to-[#6847d8] text-xs font-bold text-white ring-2 ring-white">C</div>
+            <img src="/creatorai-mark.svg" alt="CreatorAI" width={32} height={32} className="h-8 w-8 shrink-0 rounded-full ring-2 ring-white" />
             <div className="min-w-0"><p className="truncate text-xs font-bold">creatorai</p><p className="truncate text-[10px] text-[#737780]">CreatorAI Studio</p></div>
           </div>
           <MoreHorizontal className="h-5 w-5 text-[#4a4d55]" />
@@ -84,7 +84,7 @@ function SocialPostPreview({ platform, imageUrl, onEdit }) {
     <article className="w-full overflow-hidden rounded-xl border border-[#d6dce6] bg-[#f0f2f5] text-[#1c1e21] shadow-sm">
       <header className="flex items-center justify-between bg-white px-3 py-2.5">
         <div className="flex min-w-0 items-center gap-2.5">
-          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#1877f2] text-sm font-bold text-white">C</div>
+          <img src="/creatorai-mark.svg" alt="CreatorAI" width={36} height={36} className="h-9 w-9 shrink-0 rounded-full" />
           <div className="min-w-0"><p className="truncate text-xs font-bold">CreatorAI</p><p className="text-[10px] text-[#65676b]">Just now · 🌐</p></div>
         </div>
         <MoreHorizontal className="h-5 w-5 text-[#65676b]" />

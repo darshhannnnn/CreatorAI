@@ -263,7 +263,14 @@ export default function ParticleLanding({ fontClassName }) {
             aria-label="CreatorAI home"
             onClick={() => jumpTo(0)}
           >
-            <span className="lp-brand-mark" aria-hidden="true" />
+            <img
+              src="/creatorai-mark.svg"
+              alt=""
+              width={28}
+              height={28}
+              aria-hidden="true"
+              className="lp-brand-mark"
+            />
             <span>CreatorAI</span>
           </button>
 

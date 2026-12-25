@@ -21,16 +21,16 @@ import {
 
 const COLORS = {
   light: {
-    primary: "#4c5bd4", secondary: "#7c8cff", tertiary: "#0f7a57",
-    quaternary: "#aab4ff", fifth: "#db347d", sixth: "#c8333d",
-    grid: "#e2e2df", axis: "#62646d",
-    tooltipBg: "#ffffff", tooltipBorder: "#e2e2df",
+    primary: "#7c8cff", secondary: "#aab4ff", tertiary: "#6ae7bd",
+    quaternary: "#8495ff", fifth: "#db347d", sixth: "#ff747c",
+    grid: "#171717", axis: "#8f8f8f",
+    tooltipBg: "#060606", tooltipBorder: "#262626",
   },
   dark: {
     primary: "#7c8cff", secondary: "#aab4ff", tertiary: "#6ae7bd",
     quaternary: "#8495ff", fifth: "#db347d", sixth: "#ff747c",
-    grid: "#1f2128", axis: "#a3a7b3",
-    tooltipBg: "#17191e", tooltipBorder: "#363944",
+    grid: "#171717", axis: "#8f8f8f",
+    tooltipBg: "#060606", tooltipBorder: "#262626",
   }
 };
 
@@ -68,8 +68,8 @@ const socialPerformancePreview = (totals) => {
 
 export default function Dashboard() {
   const router = useRouter();
-  const [isDark, setIsDark] = useState(false);
-  const [colors, setColors] = useState(COLORS.light);
+  const [isDark, setIsDark] = useState(true);
+  const [colors, setColors] = useState(COLORS.dark);
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);

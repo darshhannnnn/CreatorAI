@@ -69,9 +69,13 @@ export default function AuthPage() {
       <Card className="w-full max-w-md border-white/10 bg-night-2 text-[#f7f7f5]">
         <CardHeader className="space-y-1">
           <div className="flex items-center justify-center mb-4">
-            <div className="h-12 w-12 rounded-full bg-[linear-gradient(135deg,#edf0ff,#8798ff)] text-[#161827] flex items-center justify-center">
-              <span className="font-display text-2xl text-[#161827]">C</span>
-            </div>
+            <img
+              src="/creatorai-mark.svg"
+              alt="CreatorAI"
+              width={48}
+              height={48}
+              className="h-12 w-12"
+            />
           </div>
           <CardTitle className="text-2xl text-center text-white">
             {isSignUp ? 'Create Account' : 'Welcome Back'}
