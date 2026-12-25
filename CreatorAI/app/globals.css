@@ -1,0 +1,559 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display-stack);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  /* Brand accent: accent-ink on light surfaces, blue/lilac on dark surfaces. */
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+  --color-brand: var(--brand-500);
+  --color-mint: var(--mint);
+  --color-night: #101114;
+  --color-night-2: #17191e;
+  --color-night-3: #1f2128;
+  --color-paper: #f7f7f5;
+  --color-ink: #18191d;
+  --color-lilac: #aab4ff;
+  --color-blue: #7c8cff;
+
+  /* Cool-neutral greys from the design (paper to night). */
+  --color-slate-50: #f7f7f5;
+  --color-slate-100: #efefec;
+  --color-slate-200: #e2e2df;
+  --color-slate-300: #c9cad0;
+  --color-slate-400: #a3a7b3;
+  --color-slate-500: #6e717c;
+  --color-slate-600: #62646d;
+  --color-slate-700: #363944;
+  --color-slate-800: #1f2128;
+  --color-slate-900: #17191e;
+  --color-slate-950: #101114;
+  --color-gray-50: #f7f7f5;
+  --color-gray-100: #efefec;
+  --color-gray-200: #e2e2df;
+  --color-gray-300: #c9cad0;
+  --color-gray-400: #a3a7b3;
+  --color-gray-500: #6e717c;
+  --color-gray-600: #62646d;
+  --color-gray-700: #363944;
+  --color-gray-800: #1f2128;
+  --color-gray-900: #17191e;
+  --color-gray-950: #101114;
+  --color-neutral-50: #f7f7f5;
+  --color-neutral-100: #efefec;
+  --color-neutral-200: #e2e2df;
+  --color-neutral-300: #c9cad0;
+  --color-neutral-400: #a3a7b3;
+  --color-neutral-500: #6e717c;
+  --color-neutral-600: #62646d;
+  --color-neutral-700: #363944;
+  --color-neutral-800: #1f2128;
+  --color-neutral-900: #17191e;
+  --color-neutral-950: #101114;
+
+  --ease-brand: cubic-bezier(.22, 1, .36, 1);
+}
+
+/*
+ * CreatorAI design system
+ * Light: paper and white surfaces, ink text, accent-ink #4c5bd4.
+ * Dark:  night surfaces, paper text, blue #7c8cff and lilac #aab4ff.
+ */
+:root {
+  color-scheme: light;
+  --font-body: var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display-stack: Georgia, "Times New Roman", serif;
+  --radius: 0.75rem;
+  --background: #f7f7f5;
+  --foreground: #18191d;
+  --card: #ffffff;
+  --card-foreground: #18191d;
+  --popover: #ffffff;
+  --popover-foreground: #18191d;
+  --primary: #18191d;
+  --primary-foreground: #ffffff;
+  --secondary: #efefec;
+  --secondary-foreground: #18191d;
+  --muted: #efefec;
+  --muted-foreground: #62646d;
+  --accent: #e9ebff;
+  --accent-foreground: #18191d;
+  --destructive: #c8333d;
+  --border: #e2e2df;
+  --input: #e2e2df;
+  --ring: #7c8cff;
+  --mint: #0f7a57;
+  --brand-50: #f4f5ff;
+  --brand-100: #e9ebff;
+  --brand-200: #dde1ff;
+  --brand-300: #aab4ff;
+  --brand-400: #7c8cff;
+  --brand-500: #4c5bd4;
+  --brand-600: #4250c2;
+  --brand-700: #3843a8;
+  --brand-800: #2d3687;
+  --brand-900: #252c6b;
+  --brand-950: #171c47;
+  --chart-1: #4c5bd4;
+  --chart-2: #7c8cff;
+  --chart-3: #0f7a57;
+  --chart-4: #aab4ff;
+  --chart-5: #62646d;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #18191d;
+  --sidebar-primary: #18191d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9ebff;
+  --sidebar-accent-foreground: #18191d;
+  --sidebar-border: #e2e2df;
+  --sidebar-ring: #7c8cff;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #101114;
+  --foreground: #f7f7f5;
+  --card: #17191e;
+  --card-foreground: #f7f7f5;
+  --popover: #17191e;
+  --popover-foreground: #f7f7f5;
+  --primary: #ffffff;
+  --primary-foreground: #14151a;
+  --secondary: #1f2128;
+  --secondary-foreground: #e3e5ec;
+  --muted: #1f2128;
+  --muted-foreground: #a3a7b3;
+  --accent: #23263a;
+  --accent-foreground: #ffffff;
+  --destructive: #ff747c;
+  --border: rgba(255, 255, 255, .09);
+  --input: rgba(255, 255, 255, .16);
+  --ring: #7c8cff;
+  --mint: #6ae7bd;
+  --brand-50: #181b38;
+  --brand-100: #1e2245;
+  --brand-200: #262c5c;
+  --brand-300: #c9d0ff;
+  --brand-400: #aab4ff;
+  --brand-500: #7c8cff;
+  --brand-600: #8495ff;
+  --brand-700: #aab4ff;
+  --brand-800: #3d4794;
+  --brand-900: #262c5c;
+  --brand-950: #181b38;
+  --chart-1: #7c8cff;
+  --chart-2: #aab4ff;
+  --chart-3: #6ae7bd;
+  --chart-4: #8495ff;
+  --chart-5: #a3a7b3;
+  --sidebar: #17191e;
+  --sidebar-foreground: #f7f7f5;
+  --sidebar-primary: #7c8cff;
+  --sidebar-primary-foreground: #14151a;
+  --sidebar-accent: #23263a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, .09);
+  --sidebar-ring: #7c8cff;
+}
+
+/* Keep native and custom scroll containers in the same palette as the app. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--muted-foreground) 45%, transparent) transparent;
+}
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+  border: 2px solid var(--background);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--muted-foreground) 65%, transparent);
+}
+
+/* Keep social post previews visually clean while preserving scroll interaction. */
+.preview-scroll {
+  scrollbar-color: transparent transparent;
+}
+.preview-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.preview-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-color: transparent;
+}
+.preview-scroll:hover::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--muted-foreground) 28%, transparent);
+  border-color: transparent;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Display type: Georgia, regular weight, tight tracking. */
+  h1, h2 {
+    font-family: var(--font-display-stack);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+  }
+  h3, h4, h5, h6 {
+    font-family: var(--font-body);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: rgba(124, 140, 255, .28);
+  }
+  :focus-visible {
+    outline: 2px solid #7c8cff;
+    outline-offset: 2px;
+  }
+}
+
+/* Display font (Georgia) for non-heading elements. */
+.font-display {
+  font-family: var(--font-display-stack);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+/* Italic accent emphasis inside display headings (lilac on dark, ink-blue on light). */
+.display-em {
+  font-style: italic;
+  color: var(--brand-500);
+}
+.dark .display-em { color: #aab4ff; }
+
+/* Small uppercase label above section titles. */
+.section-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Soft blue glow under primary buttons, as on the landing page. */
+.dark .btn-glow {
+  box-shadow: 0 10px 30px -14px rgba(124, 140, 255, .7);
+}
+
+/* Status dot with glow (live / ready). */
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ae7bd;
+  box-shadow: 0 0 14px #6ae7bd;
+}
+
+/* Dotted grid texture (hero background). */
+.dot-grid {
+  background-image: radial-gradient(rgba(24, 25, 29, .07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.dark .dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px);
+}
+
+/* Assistant page animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes message-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out forwards;
+}
+
+.animate-message-slide {
+  animation: message-slide 0.4s ease-out forwards;
+}
+
+/* Floating capsule animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 3.5s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+/* Custom scrollbar for campaign canvas */
+.campaign-sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 140, 255, .3) transparent;
+}
+
+.campaign-sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.campaign-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.campaign-sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(124, 140, 255, .3);
+  border-radius: 3px;
+}
+
+.campaign-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(124, 140, 255, .5);
+}
+
+/* Custom scrollbar for workflow sidebar */
+.workflow-sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 140, 255, 0.15) transparent;
+}
+
+.workflow-sidebar-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+
+.workflow-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.workflow-sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(124, 140, 255, 0.15);
+  border-radius: 2px;
+}
+
+.workflow-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(124, 140, 255, 0.3);
+}
+
+/* Markdown typography refinements for campaign sidebar */
+.campaign-markdown {
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.campaign-markdown h1,
+.campaign-markdown h2,
+.campaign-markdown h3 {
+  font-family: var(--font-geist-sans), sans-serif;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+.campaign-markdown h1 { font-size: 1rem; margin-top: 0.75rem; margin-bottom: 0.4rem; }
+.campaign-markdown h2 { font-size: 0.9rem; margin-top: 0.6rem; margin-bottom: 0.35rem; }
+.campaign-markdown h3 { font-size: 0.85rem; margin-top: 0.5rem; margin-bottom: 0.3rem; }
+.campaign-markdown p { margin-bottom: 0.6rem; }
+.campaign-markdown ul,
+.campaign-markdown ol { margin-bottom: 0.6rem; padding-left: 0.9rem; }
+.campaign-markdown li { margin-bottom: 0.25rem; }
+.campaign-markdown code { background: var(--muted); padding: 2px 4px; border-radius: 4px; font-size: 0.7rem; }
+.campaign-markdown pre code { display: block; padding: 0.6rem; font-size: 0.7rem; }
+.campaign-markdown blockquote { background: var(--muted); padding: 0.4rem 0.6rem; border-left: 3px solid #7c8cff; margin: 0.6rem 0; font-style: italic; }
+
+/* Agent Node Glow Animation for Running State */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 8px rgba(124, 140, 255, 0.4),
+      0 0 16px rgba(170, 180, 255, 0.3),
+      0 0 24px rgba(124, 140, 255, 0.2);
+  }
+  50% {
+    box-shadow: 
+      0 0 16px rgba(124, 140, 255, 0.6),
+      0 0 32px rgba(170, 180, 255, 0.4),
+      0 0 48px rgba(124, 140, 255, 0.3);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes border-pulse {
+  0%, 100% {
+    border-color: rgba(124, 140, 255, 0.5);
+  }
+  50% {
+    border-color: rgba(170, 180, 255, 0.7);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 1.5s ease-in-out infinite, border-pulse 1.5s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Custom scrollbar for agent detail modal */
+.agent-modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 140, 255, 0.3) transparent;
+}
+
+.agent-modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.agent-modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+
+.agent-modal-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(124, 140, 255, 0.3);
+  border-radius: 3px;
+}
+
+.agent-modal-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(124, 140, 255, 0.5);
+}
+
+.dark .agent-modal-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(124, 140, 255, 0.4);
+}
+
+.dark .agent-modal-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(124, 140, 255, 0.6);
+}
+
+
+/* React Flow chrome in the CreatorAI palette */
+.react-flow .react-flow__edge-textbg { fill: var(--card); }
+.react-flow .react-flow__edge-text { fill: var(--muted-foreground); font-size: 10px; font-weight: 600; }
+.react-flow .react-flow__edge-path { stroke: #7c8cff; }
+.react-flow .react-flow__controls-button {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  fill: var(--muted-foreground);
+  color: var(--muted-foreground);
+}
+.react-flow .react-flow__controls-button:hover { background: var(--accent); fill: var(--foreground); color: var(--foreground); }
+.react-flow .react-flow__controls-button svg { fill: currentColor; }
+.react-flow .react-flow__minimap { background: var(--card); }
+.react-flow .react-flow__handle { border-color: var(--background); }
+
+/* Markdown headings follow the display type (Georgia, regular weight). */
+.prose :where(h1, h2):not(:where([class~="not-prose"] *)) {
+  font-family: var(--font-display-stack);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}

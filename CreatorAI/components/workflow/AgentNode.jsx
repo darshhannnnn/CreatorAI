@@ -1,0 +1,239 @@
+'use client';
+
+import { Handle, Position } from 'reactflow';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Loader2, CheckCircle, XCircle, Play, Eye, Network, Film, Image as ImageIcon } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import AgentIcon from './AgentIcon';
+import { AGENT_COLORS } from '@/lib/agents/colors';
+
+export default function AgentNode({ data, isConnectable, id }) {
+  const router = useRouter();
+  const isKnowledgeGraphAgent = data?.agentType === 'knowledge-graph' || data?.type === 'knowledge-graph';
+  const studioType = data?.agentType === 'cinematic-teaser' ? 'video' : data?.agentType === 'thumbnail-designer' ? 'photo' : null;
+
+  const handleOpenKnowledgeGraph = (e) => {
+    e.stopPropagation();
+    const url = data.workflowId 
+      ? `/story-graph?workflowId=${data.workflowId}`
+      : '/story-graph';
+    router.push(url);
+  };
+
+  const getStatusColor = () => {
+    switch (data.status) {
+      case 'running': return 'border-brand-400';
+      case 'pending': return 'border-brand-400/40';
+      case 'success': return 'border-mint/50';
+      case 'error': return 'border-red-500/50';
+      default: return 'border-border';
+    }
+  };
+
+  const getStatusIcon = () => {
+    switch (data.status) {
+      case 'running': return <Loader2 className="w-3 h-3 animate-spin text-brand-500" />;
+      case 'pending': return <Loader2 className="w-3 h-3 animate-pulse text-muted-foreground" />;
+      case 'success': return <CheckCircle className="w-3 h-3 text-mint" />;
+      case 'error': return <XCircle className="w-3 h-3 text-destructive" />;
+      default: return null;
+    }
+  };
+
+  const getStatusBadge = () => {
+    switch (data.status) {
+      case 'running': return <Badge variant="outline" className="border-brand-400/50 bg-brand-500/10 text-brand-500 text-[10px]">Running</Badge>;
+      case 'pending': return <Badge variant="outline" className="border-border bg-muted text-muted-foreground text-[10px]">Waiting</Badge>;
+      case 'success': return <Badge variant="outline" className="border-mint/40 bg-mint/10 text-mint text-[10px]">Complete</Badge>;
+      case 'error': return <Badge variant="outline" className="border-red-500/50 bg-red-500/10 text-destructive dark:text-red-400 text-[10px]">Error</Badge>;
+      default: return <Badge variant="outline" className="border-border bg-muted text-muted-foreground text-[10px]">Ready</Badge>;
+    }
+  };
+
+  const color = AGENT_COLORS[data.agentType] || data.color;
+  const isRunningOrPending = data.status === 'running' || data.status === 'pending';
+
+  return (
+    <>
+      <Handle
+        type="target"
+        position={Position.Left}
+        isConnectable={isConnectable}
+        className="w-2.5 h-2.5 !bg-brand-500 !border-2 !border-background"
+      />
+      
+      <Card 
+        className={`w-[280px] bg-card border rounded-[18px] ${getStatusColor()} hover:border-brand-400/60 transition-all hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-30px_rgba(24,25,29,.35)] dark:hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,.6)] group relative overflow-hidden cursor-pointer ${data.status === 'running' ? 'animate-glow-pulse ring-2 ring-brand-400/30' : ''} ${data.status === 'pending' ? 'ring-1 ring-brand-400/20' : ''}`}
+        onClick={() => data.onNodeClick?.(id, data)}
+      >
+        {/* Glow overlay when running */}
+        {data.status === 'running' && (
+          <div className="absolute inset-0 bg-linear-to-r from-brand-500/5 via-brand-400/10 to-brand-500/5 animate-shimmer pointer-events-none" />
+        )}
+        {/* Colored top border accent */}
+        <div 
+          className="absolute top-0 left-0 right-0 h-1"
+          style={{ backgroundColor: color }}
+        />
+        
+        {/* Node ID Badge */}
+        <div className="absolute top-2 right-2 flex items-center gap-1">
+          {getStatusIcon()}
+        </div>
+
+        <CardContent className="p-4 pt-5">
+          {/* Icon and Title */}
+          <div className="flex items-start gap-3 mb-3">
+            <div 
+              className="p-2.5 rounded-xl shrink-0"
+              style={{ 
+                backgroundColor: `${color}1f`,
+              }}
+            >
+              <AgentIcon name={data.icon} className="w-5 h-5" color={color} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="font-bold text-foreground text-sm mb-1 leading-tight">
+                {data.label}
+              </h3>
+              {getStatusBadge()}
+            </div>
+          </div>
+
+          {/* Description */}
+          <p className="text-xs text-muted-foreground leading-relaxed mb-3 line-clamp-3">
+            {data.description}
+          </p>
+
+          {/* Prompt Display */}
+          {data.prompt && (
+            <div className="mb-3 p-2.5 bg-brand-500/5 rounded-lg border border-brand-500/20">
+              <div className="text-[10px] font-extrabold tracking-[.14em] text-brand-500 mb-1 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 bg-brand-500 rounded-full animate-pulse"></span>
+                INPUT PROMPT
+              </div>
+              <div className="text-[10px] text-muted-foreground line-clamp-3 font-mono leading-relaxed">
+                {typeof data.prompt === 'string'
+                  ? data.prompt.substring(0, 120) + '...'
+                  : 'Prompt will be generated during execution'}
+              </div>
+            </div>
+          )}
+
+          {/* Divider */}
+          <div className="w-full h-px bg-border mb-3" />
+
+          {/* Action Buttons */}
+          <div className="flex gap-2">
+            {isKnowledgeGraphAgent ? (
+              <>
+                <Button
+                  size="sm"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 btn-glow flex-1 font-semibold text-xs h-8 transition-all"
+                  onClick={handleOpenKnowledgeGraph}
+                >
+                  <Network className="w-3 h-3 mr-1.5" />
+                  View Graph
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="px-3 h-8 border-border text-muted-foreground hover:text-foreground hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    data.onRun?.(data.agentType);
+                  }}
+                  disabled={isRunningOrPending}
+                >
+                  {isRunningOrPending ? (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <Play className="w-3 h-3" />
+                  )}
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button
+                  size="sm"
+                  className={`flex-1 font-semibold text-xs h-8 transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
+                    isRunningOrPending 
+                      ? 'bg-brand-500/15 hover:bg-brand-500/15 text-brand-500 shadow-none' 
+                      : 'bg-primary text-primary-foreground hover:bg-primary/90 btn-glow'
+                  }`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    data.onRun?.(data.agentType);
+                  }}
+                  disabled={isRunningOrPending}
+                >
+                  {isRunningOrPending ? (
+                    <Loader2 className="w-3 h-3 mr-1.5 animate-spin" />
+                  ) : (
+                    <Play className="w-3 h-3 mr-1.5" />
+                  )}
+                  {data.status === 'running' ? 'Running...' : data.status === 'pending' ? 'Waiting...' : 'Run'}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="px-3 h-8 border-border text-muted-foreground hover:text-foreground hover:bg-accent"
+                  title="Agent output"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    (data.onOpenDetails || data.onNodeClick)?.(id, data);
+                  }}
+                >
+                  <Eye className="w-3 h-3" />
+                </Button>
+              </>
+            )}
+          </div>
+
+          {studioType && (
+            <Button
+              size="sm"
+              variant="outline"
+              className={`w-full mt-2 h-8 text-xs font-semibold ${studioType === 'video' ? 'border-brand-500/40 text-brand-500 hover:bg-brand-500/10' : 'border-brand-500/40 text-brand-500 hover:bg-brand-500/10'}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                data.onNodeClick?.(id, data);
+              }}
+            >
+              {studioType === 'video' ? <Film className="w-3 h-3 mr-1.5" /> : <ImageIcon className="w-3 h-3 mr-1.5" />}
+              {studioType === 'video' ? 'Open Video Studio' : 'Open Photo Studio'}
+            </Button>
+          )}
+
+          {/* Output Preview */}
+          {(data.output || data.result) && (
+            <div className="mt-3 p-2.5 bg-muted/50 rounded-lg border border-border">
+              <div className="text-[10px] font-extrabold tracking-[.14em] text-brand-500 mb-1 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 bg-mint rounded-full shadow-[0_0_10px_var(--mint)]"></span>
+                OUTPUT
+              </div>
+              <div className="text-[10px] text-muted-foreground line-clamp-4 font-mono whitespace-pre-wrap">
+                {data.output 
+                  ? (typeof data.output === 'string' 
+                      ? data.output.substring(0, 150) + (data.output.length > 150 ? '...' : '')
+                      : JSON.stringify(data.output).substring(0, 150) + '...')
+                  : (typeof data.result === 'object' 
+                      ? JSON.stringify(data.result).substring(0, 100) + '...'
+                      : String(data.result).substring(0, 100) + '...')}
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <Handle
+        type="source"
+        position={Position.Right}
+        isConnectable={isConnectable}
+        className="w-2.5 h-2.5 !bg-brand-500 !border-2 !border-background"
+      />
+    </>
+  );
+}
